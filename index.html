@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A safe, read-only view of the 985 Studios backend architecture and implementation progress." />
+  <title>Backend Build — 985 Studios</title>
+  <link rel="stylesheet" href="backend-status.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">985 STUDIOS</a>
+    <span class="header-label">BACKEND BUILD VIEW</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">READ-ONLY PROJECT VIEW</p>
+        <h1 id="page-title">The system behind the studio.</h1>
+        <p class="lede">This page shows what has been built, how the backend is organized, and what remains before production completion. It intentionally contains no passwords, private customer records, payment credentials, or database access.</p>
+      </div>
+      <aside class="progress-card" aria-label="Backend completion">
+        <span>PROJECT PHASES</span>
+        <strong>3 <small>of 6</small></strong>
+        <div class="progress-track" aria-label="50 percent complete"><span></span></div>
+        <p>Phases One–Three formally closed</p>
+      </aside>
+    </section>
+
+    <section class="snapshot" aria-labelledby="snapshot-title">
+      <div class="section-heading">
+        <p class="eyebrow">CURRENT SNAPSHOT</p>
+        <h2 id="snapshot-title">Verified backend state</h2>
+      </div>
+      <dl class="facts">
+        <div><dt>Latest closed phase</dt><dd>Phase Three</dd></div>
+        <div><dt>Completion date</dt><dd>November 26, 2026</dd></div>
+        <div><dt>Completion commit</dt><dd><code>5b69746</code></dd></div>
+        <div><dt>Phase Three tests</dt><dd>171 passing</dd></div>
+        <div><dt>Database</dt><dd>PostgreSQL + Prisma</dd></div>
+        <div><dt>Live booking store</dt><dd>JSON pending cutover</dd></div>
+      </dl>
+    </section>
+
+    <section class="architecture" aria-labelledby="architecture-title">
+      <div class="section-heading">
+        <p class="eyebrow">ARCHITECTURE</p>
+        <h2 id="architecture-title">How requests move through the backend</h2>
+      </div>
+      <ol class="flow">
+        <li><span>01</span><div><strong>Browser</strong><p>Booking, account, checkout, and Admin interfaces.</p></div></li>
+        <li><span>02</span><div><strong>Node.js server</strong><p>Validates requests, authorization, origins, booking rules, and server-priced orders.</p></div></li>
+        <li><span>03</span><div><strong>PostgreSQL + Prisma</strong><p>Database authentication, sessions, MFA, audits, catalog data, profiles, and imported booking history.</p></div></li>
+        <li><span>04</span><div><strong>Controlled integrations</strong><p>Stripe test-mode payment verification and Google Calendar synchronization.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="phases" aria-labelledby="phases-title">
+      <div class="section-heading">
+        <p class="eyebrow">DELIVERY ROADMAP</p>
+        <h2 id="phases-title">Six-phase backend plan</h2>
+      </div>
+      <div class="phase-grid">
+        <article class="phase complete"><p>PHASE 01 · COMPLETE</p><h3>Database foundation</h3><ul><li>PostgreSQL and Prisma schema</li><li>Financial and booking constraints</li><li>Admin MFA foundation</li></ul></article>
+        <article class="phase complete"><p>PHASE 02 · COMPLETE</p><h3>Database authentication</h3><ul><li>Secure sessions and role mapping</li><li>Admin step-up verification</li><li>Legacy identity import</li></ul></article>
+        <article class="phase complete"><p>PHASE 03 · COMPLETE</p><h3>Historical migration</h3><ul><li>Profile and booking import</li><li>Provenance and audit records</li><li>Reconciliation closeout</li></ul></article>
+        <article class="phase next"><p>PHASE 04 · NEXT</p><h3>Booking cutover</h3><ul><li>Transactional database holds</li><li>Database-backed live bookings</li><li>Admin and calendar retries</li></ul></article>
+        <article class="phase"><p>PHASE 05 · PLANNED</p><h3>Payment fulfillment</h3><ul><li>Verified Stripe lifecycle</li><li>Idempotent entitlements</li><li>Booking payment reconciliation</li></ul></article>
+        <article class="phase"><p>PHASE 06 · PLANNED</p><h3>Production hardening</h3><ul><li>Durable jobs and monitoring</li><li>Backup, restore, and rollback</li><li>Final production verification</li></ul></article>
+      </div>
+    </section>
+
+    <section class="security" aria-labelledby="security-title">
+      <div>
+        <p class="eyebrow">SAFE BY DESIGN</p>
+        <h2 id="security-title">What this viewer does not expose</h2>
+      </div>
+      <ul>
+        <li>Customer names, emails, bookings, or account details</li>
+        <li>Database connection strings, API keys, or OAuth tokens</li>
+        <li>Stripe secrets, payment records, or live processor controls</li>
+        <li>Admin sessions, protected reports, or migration evidence files</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><span>985 STUDIOS BACKEND</span><span>READ-ONLY BUILD STATUS</span></footer>
+</body>
+</html>
